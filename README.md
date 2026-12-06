@@ -39,3 +39,5 @@ jupyter notebook
 ```
 
 Puis exécuter les notebooks dans l'ordre : `01_cleaning` → `02_analysis` → `03_visualisation`.
+
+L'export des graphiques en PNG utilise `kaleido` (inclus dans `requirements.txt`) ; s'il demande Chrome, exécuter une fois `plotly.io.get_chrome()`.
