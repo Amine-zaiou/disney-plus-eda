@@ -1,35 +1,48 @@
-# Analyse exploratoire du catalogue Disney+
-
-Projet réalisé dans le cadre du module **Advanced Python** — ENSA, filière Génie Informatique.
+# Analyse exploratoire du catalogue Disney+ avec Pandas et Plotly
 
 ## Objectif
 
-Appliquer deux travaux pratiques du module, initialement écrits pour le jeu de données Netflix, au
-catalogue **Disney+** :
-
-- **TP8 — EDA avec Pandas** : nettoyage des données puis réponse à 10 questions d'analyse ;
-- **TP10 — Visualisation avec Plotly** : 8 graphiques interactifs (histogramme, courbe, aires,
-  boîte à moustaches, camembert, treemap, nuage de points, carte choroplèthe).
+Étudier le catalogue de la plateforme **Disney+** (films et séries) : sa composition, son évolution
+dans le temps, ses genres, ses durées et ses pays de production. L'étude s'appuie sur **Pandas** pour
+préparer et interroger les données, et sur **Plotly** pour les représenter sous forme de graphiques
+interactifs.
 
 ## Jeu de données
 
 **Disney+ Movies and TV Shows** — Kaggle :
 <https://www.kaggle.com/datasets/shivamb/disney-movies-and-tv-shows>
 
-Le fichier possède exactement les mêmes 12 colonnes que le jeu Netflix :
+Le fichier `data/raw/disney_plus_titles.csv` compte une ligne par titre et 12 colonnes :
 `show_id, type, title, director, cast, country, date_added, release_year, rating, duration, listed_in, description`.
 
-> ⚠️ Les données **ne sont pas redistribuées** dans ce dépôt (licence Kaggle). Il faut télécharger
-> `disney_plus_titles.csv` depuis Kaggle et le placer dans `data/raw/`. Les fichiers CSV de
-> `data/raw/` et `data/processed/` sont ignorés par Git.
+Particularités du format :
 
-## Correspondance TP → notebooks
+- `date_added` est écrit en toutes lettres (`"November 26, 2021"`) ;
+- `duration` vaut `"91 min"` pour un film et `"2 Seasons"` pour une série ;
+- `country`, `cast` et `listed_in` contiennent des listes séparées par des virgules.
 
-| TP | Notebook | Contenu |
-|---|---|---|
-| TP8 — étapes 1 à 9 | `notebooks/01_cleaning.ipynb` | import multi-encodage, colonnes « Unnamed », valeurs manquantes, `show_id` en index, conversion de `date_added`, durée (films / saisons), éclatement de `country` / `listed_in` / `cast`, variables d'ajout, vérification des codes ISO des pays, export |
-| TP8 — questions 1 à 10 | `notebooks/02_analysis.ipynb` | nombre de titres, répartition Movie / TV Show, ajouts par année, top 5 catégories, top 5 acteurs (États-Unis), ajouts par jour, pays des documentaires, saisons moyennes, quartiles de durée, recherche par mot-clé → `reports/key_findings.csv` |
-| TP10 — exercices 1 à 8 | `notebooks/03_visualisation.ipynb` | 8 figures Plotly enregistrées dans `reports/figures/` (HTML interactif) |
+La carte des pays utilise aussi `data/external/country_iso_codes.csv` (colonnes `country` et
+`iso_alpha`), qui associe chaque nom de pays à son code ISO à trois lettres.
+
+## Méthode
+
+L'étude se déroule en trois temps, un notebook pour chacun :
+
+1. **Nettoyage** — `notebooks/01_cleaning.ipynb`
+   Lecture du fichier brut, valeurs manquantes, identifiant `show_id` en index, conversion des dates,
+   séparation de la durée en minutes (films) et en saisons (séries), éclatement des pays, genres et
+   acteurs en tables séparées, ajout de l'année, du mois et du jour d'ajout, vérification des codes
+   ISO. Les fichiers obtenus sont enregistrés dans `data/processed/`.
+2. **Analyse** — `notebooks/02_analysis.ipynb`
+   Taille du catalogue, part des films et des séries, ajouts par année et par jour de la semaine,
+   genres et acteurs les plus présents, pays producteur de documentaires, nombre moyen de saisons,
+   durée des films, recherche d'un mot-clé dans les descriptions. Les résultats sont regroupés dans
+   `reports/key_findings.csv`.
+3. **Visualisation** — `notebooks/03_visualisation.ipynb`
+   Huit graphiques Plotly : titres par année de sortie, ajouts par mois, évolution mensuelle des
+   ajouts, durée des films, répartition des genres, genres des séries, saisons selon l'année de
+   sortie et carte des pays de production. Les figures sont enregistrées en HTML dans
+   `reports/figures/`.
 
 ## Structure
 
@@ -38,7 +51,7 @@ Le fichier possède exactement les mêmes 12 colonnes que le jeu Netflix :
 ├── config.py                  # chemins, palette, fonctions partagées
 ├── requirements.txt
 ├── data/
-│   ├── raw/                   # disney_plus_titles.csv (à télécharger)
+│   ├── raw/                   # disney_plus_titles.csv
 │   ├── external/              # country_iso_codes.csv (colonnes country, iso_alpha)
 │   └── processed/             # fichiers nettoyés et tables éclatées (générés)
 ├── notebooks/
@@ -58,9 +71,9 @@ Le fichier possède exactement les mêmes 12 colonnes que le jeu Netflix :
    pip install -r requirements.txt
    ```
 
-2. Placer les fichiers de données :
-   - `disney_plus_titles.csv` (téléchargé depuis Kaggle) dans `data/raw/` ;
-   - `country_iso_codes.csv` (colonnes `country` et `iso_alpha`) dans `data/external/`.
+2. Vérifier que les fichiers de données sont en place :
+   - `data/raw/disney_plus_titles.csv` ;
+   - `data/external/country_iso_codes.csv` (colonnes `country` et `iso_alpha`).
 
 3. Lancer Jupyter :
 
@@ -72,24 +85,25 @@ Le fichier possède exactement les mêmes 12 colonnes que le jeu Netflix :
    `01_cleaning.ipynb` → `02_analysis.ipynb` → `03_visualisation.ipynb`.
    Chaque notebook utilise les fichiers produits par le précédent.
 
-Le mot-clé de la question 10 (par défaut `christmas`) se modifie dans `config.py` (`KEYWORD`).
+Le mot-clé recherché dans les descriptions (par défaut `christmas`) se modifie dans `config.py`
+(`KEYWORD`).
 
 Remarque : les figures HTML chargent Plotly depuis un CDN ; une connexion Internet est nécessaire
 pour les ouvrir.
 
 ## Résultats clés
 
-*À compléter après l'exécution sur le jeu de données complet (voir `reports/key_findings.csv`).*
+*À compléter après l'exécution complète (voir `reports/key_findings.csv`).*
 
-| Question | Résultat |
+| Indicateur | Résultat |
 |---|---|
-| Q1 — Nombre de titres | … |
-| Q2 — Répartition Movie / TV Show | … |
-| Q3 — Année avec le plus d'ajouts | … |
-| Q4 — Top 5 catégories | … |
-| Q5 — Top 5 acteurs (États-Unis) | … |
-| Q6 — Jour avec le plus d'ajouts | … |
-| Q7 — Pays avec le plus de documentaires | … |
-| Q8 — Nombre moyen de saisons | … |
-| Q9 — Durée des films (Q1 / médiane / Q3) | … |
-| Q10 — Titres contenant « christmas » | … |
+| Nombre de titres | … |
+| Répartition Movie / TV Show | … |
+| Année avec le plus d'ajouts | … |
+| Top 5 catégories | … |
+| Top 5 acteurs (États-Unis) | … |
+| Jour avec le plus d'ajouts | … |
+| Pays avec le plus de documentaires | … |
+| Nombre moyen de saisons | … |
+| Durée des films (1er quartile / médiane / 3e quartile) | … |
+| Titres contenant « christmas » | … |

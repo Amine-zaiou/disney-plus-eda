@@ -16,7 +16,7 @@ PLATFORM = "Disney+"
 RAW_FILE = Path(os.environ.get("RAW_FILE", ROOT / "data" / "raw" / "disney_plus_titles.csv"))
 if not RAW_FILE.is_absolute():  # chemin relatif → relatif à la racine du projet
     RAW_FILE = ROOT / RAW_FILE
-KEYWORD = os.environ.get("KEYWORD", "christmas")  # mot-clé de la question 10
+KEYWORD = os.environ.get("KEYWORD", "christmas")  # mot-clé recherché dans les descriptions
 
 PROCESSED = ROOT / "data" / "processed"
 EXTERNAL = ROOT / "data" / "external"
