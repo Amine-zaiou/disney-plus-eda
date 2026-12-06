@@ -27,9 +27,9 @@ Le fichier possède exactement les mêmes 12 colonnes que le jeu Netflix :
 
 | TP | Notebook | Contenu |
 |---|---|---|
-| TP8 — étapes 1 à 9 | `notebooks/01_cleaning.ipynb` | import multi-encodage, colonnes « Unnamed », valeurs manquantes, `show_id` en index, conversion de `date_added`, durée (films / saisons), éclatement de `country` / `listed_in` / `cast`, variables d'ajout, codes ISO des pays, export |
+| TP8 — étapes 1 à 9 | `notebooks/01_cleaning.ipynb` | import multi-encodage, colonnes « Unnamed », valeurs manquantes, `show_id` en index, conversion de `date_added`, durée (films / saisons), éclatement de `country` / `listed_in` / `cast`, variables d'ajout, vérification des codes ISO des pays, export |
 | TP8 — questions 1 à 10 | `notebooks/02_analysis.ipynb` | nombre de titres, répartition Movie / TV Show, ajouts par année, top 5 catégories, top 5 acteurs (États-Unis), ajouts par jour, pays des documentaires, saisons moyennes, quartiles de durée, recherche par mot-clé → `reports/key_findings.csv` |
-| TP10 — exercices 1 à 8 | `notebooks/03_visualisation.ipynb` | 8 figures Plotly enregistrées dans `reports/figures/` (HTML + PNG) |
+| TP10 — exercices 1 à 8 | `notebooks/03_visualisation.ipynb` | 8 figures Plotly enregistrées dans `reports/figures/` (HTML interactif) |
 
 ## Structure
 
@@ -37,63 +37,45 @@ Le fichier possède exactement les mêmes 12 colonnes que le jeu Netflix :
 .
 ├── config.py                  # chemins, palette, fonctions partagées
 ├── requirements.txt
-├── run_all.sh                 # exécute les 3 notebooks dans l'ordre
 ├── data/
 │   ├── raw/                   # disney_plus_titles.csv (à télécharger)
-│   ├── external/              # country_iso_codes.csv (généré)
+│   ├── external/              # country_iso_codes.csv (colonnes country, iso_alpha)
 │   └── processed/             # fichiers nettoyés et tables éclatées (générés)
 ├── notebooks/
 │   ├── 01_cleaning.ipynb
 │   ├── 02_analysis.ipynb
 │   └── 03_visualisation.ipynb
-├── reports/
-│   ├── figures/               # 01_… à 08_… (.html / .png)
-│   └── key_findings.csv       # généré par 02_analysis
-└── tests/
-    └── fixtures/sample_titles.csv   # petit échantillon au format Disney+
+└── reports/
+    ├── figures/               # 01_… à 08_… (.html)
+    └── key_findings.csv       # généré par 02_analysis
 ```
 
 ## Exécution
 
-1. Installer les dépendances (de préférence dans un environnement virtuel) :
-
-   ```bash
-   python -m venv venv
-   ```
-
-   ```bash
-   source venv/bin/activate
-   ```
+1. Installer les dépendances :
 
    ```bash
    pip install -r requirements.txt
    ```
 
-2. Télécharger `disney_plus_titles.csv` depuis Kaggle et le placer dans `data/raw/`.
+2. Placer les fichiers de données :
+   - `disney_plus_titles.csv` (téléchargé depuis Kaggle) dans `data/raw/` ;
+   - `country_iso_codes.csv` (colonnes `country` et `iso_alpha`) dans `data/external/`.
 
-3. Lancer les trois notebooks :
+3. Lancer Jupyter :
 
    ```bash
-   ./run_all.sh
+   jupyter notebook
    ```
 
-Variables d'environnement optionnelles :
+4. Ouvrir et exécuter les notebooks **dans l'ordre** (menu *Kernel → Restart & Run All*) :
+   `01_cleaning.ipynb` → `02_analysis.ipynb` → `03_visualisation.ipynb`.
+   Chaque notebook utilise les fichiers produits par le précédent.
 
-- `RAW_FILE` : chemin du CSV brut (absolu ou relatif à la racine du projet) ;
-- `KEYWORD` : mot-clé de la question 10 (par défaut `christmas`).
+Le mot-clé de la question 10 (par défaut `christmas`) se modifie dans `config.py` (`KEYWORD`).
 
-Exemple, pour tester sans les données Kaggle :
-
-```bash
-RAW_FILE=tests/fixtures/sample_titles.csv ./run_all.sh
-```
-
-Remarques :
-
-- les figures HTML chargent Plotly depuis un CDN : une connexion Internet est nécessaire pour les ouvrir ;
-- l'export PNG passe par `kaleido` (qui nécessite Chrome/Chromium) ; en cas d'échec, seul le HTML est
-  produit et l'exécution continue. La carte choroplèthe télécharge aussi le fond de carte depuis
-  `cdn.plot.ly`.
+Remarque : les figures HTML chargent Plotly depuis un CDN ; une connexion Internet est nécessaire
+pour les ouvrir.
 
 ## Résultats clés
 

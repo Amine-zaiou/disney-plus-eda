@@ -61,14 +61,8 @@ def load_exploded(path):
 
 
 def save_fig(fig, name):
-    """Enregistre une figure en HTML (toujours) et en PNG (si kaleido fonctionne)."""
+    """Enregistre une figure Plotly en HTML interactif dans reports/figures/."""
     FIGURES.mkdir(parents=True, exist_ok=True)
     html_path = FIGURES / f"{name}.html"
     fig.write_html(html_path, include_plotlyjs="cdn")
-    print(f"HTML enregistré : {html_path.relative_to(ROOT)}")
-    try:
-        png_path = FIGURES / f"{name}.png"
-        fig.write_image(png_path, width=1100, height=600, scale=2)
-        print(f"PNG enregistré  : {png_path.relative_to(ROOT)}")
-    except Exception as err:  # kaleido absent ou navigateur indisponible
-        print(f"PNG non généré ({type(err).__name__}) — le HTML suffit.")
+    print(f"Figure enregistrée : {html_path.relative_to(ROOT)}")
