@@ -10,8 +10,3 @@ __pycache__/
 
 # Système
 .DS_Store
-
-# Données (non redistribuées) — on garde les .gitkeep
-data/processed/*.csv
-!data/raw/.gitkeep
-!data/processed/.gitkeep
