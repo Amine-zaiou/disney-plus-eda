@@ -1,0 +1,8 @@
+pandas
+plotly
+pycountry
+nbformat
+nbconvert
+ipykernel
+jupyter
+kaleido
